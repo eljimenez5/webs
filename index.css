@@ -2,110 +2,58 @@ body {
     margin: 0;
     padding: 0;
     background-color: #000000;
-    text-align: center;
-    overflow-x: hidden;
-}
-
-header {
-    background-color: #bf00ff;
-    color: white;
-    padding: 10px;
-    text-align: center;
-    width: 100%;
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-}
-
-header:hover {
-    background-color: #2bba00;
-    transition: background-color 200ms ease;
-}
-
-header a {
-    display: inline-block;
-    transition: tranfform 0.2s ease;
-}
-
-header a:hover {
-    transform: scale(1.5);
 }
 
 a {
     color: white;
     text-decoration: none;
-    margin: 0 15px;
+
     font-size: 18px;
 }
 
-footer {
-    background-color: #000000;
-    color: white;
-    padding: 20px 0;
-    text-align: center;
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-    position: fixed;
-    width: 100%;
-    bottom: 0;
-}
-
-.contenedor {
+.contenedor-principal {
     display: flex;
-    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+}
+
+.columna {
+    flex: 1;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 100px;
-}
-
-.texto {
-    display: inline-block;
-    font-size: 24px;
+    text-decoration: none;
     color: white;
-    margin-top: 10%;
-    text-align: center;
-    background-color: rgb(255, 140, 0);
-    border-radius: 10px;
-    width: 40%;
-    transition: transform 200ms ease, box-shadow 200ms ease;
-    transform-origin: center;
-    will-change: transform;
+    font-size: 2rem;
+    transition: 0.4s, flex 0.4s;
+    
 }
 
-.texto:hover {
-    transform:scale(1.05);
-    box-shadow: 0 0 20px rgb(253, 253, 253);
+.columna:hover {
+    flex: 2 ;
+    filter: brightness(1.2); /* El color es un 20% más vivo al pasar el mouse */
 }
 
-.recomendacion  {
-    display: none;
+.columna h2 {
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin: 0;
 }
 
-.redes {
-    background-color: rgb(255, 140, 0);
-    border-radius: 10px;
-    display: block;
-    font-size: 24px;
-    color: white;
-    text-align: center;
-    gap: 20px;
-    height: 170px;
-    width: 780px;
+/* Esto hace que el color se funda con el negro del fondo */
+.columna:nth-child(1) { 
+    /* ellipse at center hace que se estire para llenar mejor el rectángulo */
+    background: radial-gradient(ellipse at center, #3498db 0%, #000 100%); 
 }
-
-.redes:hover {
-    scale: 1.05;
-    box-shadow: 0 0 20px rgb(253, 253, 253);
+.columna:nth-child(2) { 
+    background: radial-gradient(ellipse at center, #e67e22 0%, #000 100%); 
 }
-
-h2 {
-    margin-top: 10px;
+.columna:nth-child(3) { 
+    background: radial-gradient(ellipse at center, #9b59b6 0%, #000 100%); 
 }
-
-.logos {
-    width: 70px;
-    height: 70px;
-    margin-top: -10px;
-}
-
-.logos:hover {
-    scale: 1.5;
+.columna:hover {
+    flex: 2;
+    cursor: pointer;
 }
 
 /* CONTENEDOR DE ESTRELLAS (PANTALLA COMPLETA) */
@@ -300,6 +248,12 @@ h2 {
 
 @media (max-width: 768px) {
 
+    .body {
+        background-color: #000000;
+        margin: 0;
+        padding: 0;
+    }
+
     .contenedor {
         min-height: calc(100vh - 120px);
         display: flex;
@@ -340,5 +294,9 @@ h2 {
     .logos {
         width: 50px;
         height: auto;
+    }
+
+    .contenedor-principal {
+        flex-direction: column; /* Apila las columnas una sobre otra */
     }
 }
